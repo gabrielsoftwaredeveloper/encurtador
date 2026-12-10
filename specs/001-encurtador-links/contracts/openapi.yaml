@@ -1,0 +1,173 @@
+openapi: 3.1.0
+info:
+  title: Link Shortener API
+  version: 1.0.0
+  description: API for creating short links, redirecting, and reading public access counts.
+servers:
+  - url: /
+paths:
+  /api/links:
+    post:
+      operationId: createLink
+      summary: Create a short link
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLinkRequest"
+      responses:
+        "201":
+          description: Link created.
+          headers:
+            Location:
+              description: URI of the created short link.
+              schema:
+                type: string
+                format: uri
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateLinkResponse"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "503":
+          description: A unique generated code could not be allocated after bounded retries.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+  /{code}:
+    get:
+      operationId: redirectLink
+      summary: Redirect through a short link
+      parameters:
+        - $ref: "#/components/parameters/Code"
+      responses:
+        "302":
+          description: Redirect to the active destination. This response is not cacheable so future accesses are counted.
+          headers:
+            Location:
+              description: Destination URL.
+              schema:
+                type: string
+                format: uri
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+        "404":
+          description: No link exists for this code.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "410":
+          description: The link has expired; no redirect or access increment occurs.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+  /api/links/{code}/stats:
+    get:
+      operationId: getLinkStats
+      summary: Read the public access count
+      description: Anyone who knows the short code may read its count, including after the link expires.
+      parameters:
+        - $ref: "#/components/parameters/Code"
+      responses:
+        "200":
+          description: Current accumulated count.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LinkStats"
+        "404":
+          $ref: "#/components/responses/Problem"
+components:
+  parameters:
+    Code:
+      name: code
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 4
+        maxLength: 20
+        pattern: "^[23456789ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz]{4,20}$"
+  responses:
+    Problem:
+      description: Validation or lookup error in Portuguese.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+  schemas:
+    CreateLinkRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - destinationUrl
+      properties:
+        destinationUrl:
+          type: string
+          format: uri
+          maxLength: 2048
+          pattern: "^[hH][tT][tT][pP][sS]?://"
+          description: Absolute URL with http or https scheme.
+        code:
+          type: string
+          minLength: 4
+          maxLength: 20
+          pattern: "^[23456789ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz]{4,20}$"
+          description: Optional custom code using the allowed alphabet; comparison is case-insensitive.
+        expiresAtUtc:
+          type:
+            - string
+            - "null"
+          format: date-time
+          description: Optional future expiration instant. Offset input is normalized to UTC.
+    CreateLinkResponse:
+      type: object
+      required:
+        - code
+        - shortUrl
+        - expiresAtUtc
+      properties:
+        code:
+          type: string
+        shortUrl:
+          type: string
+          format: uri
+        expiresAtUtc:
+          type:
+            - string
+            - "null"
+          format: date-time
+    LinkStats:
+      type: object
+      required:
+        - code
+        - accessCount
+      properties:
+        code:
+          type: string
+        accessCount:
+          type: integer
+          format: int64
+          minimum: 0
+    ProblemDetails:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+          description: Portuguese error title.
+        status:
+          type: integer
+        detail:
+          type: string
+          description: Portuguese explanation of the error.
+        instance:
+          type: string

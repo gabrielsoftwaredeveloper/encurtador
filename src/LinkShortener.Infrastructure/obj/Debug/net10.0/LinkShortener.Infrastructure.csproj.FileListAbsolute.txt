@@ -1,0 +1,15 @@
+C:\Users\t_gabriel.barros\encurtador\src\LinkShortener.Infrastructure\bin\Debug\net10.0\LinkShortener.Infrastructure.deps.json
+C:\Users\t_gabriel.barros\encurtador\src\LinkShortener.Infrastructure\bin\Debug\net10.0\LinkShortener.Infrastructure.dll
+C:\Users\t_gabriel.barros\encurtador\src\LinkShortener.Infrastructure\bin\Debug\net10.0\LinkShortener.Infrastructure.pdb
+C:\Users\t_gabriel.barros\encurtador\src\LinkShortener.Infrastructure\bin\Debug\net10.0\LinkShortener.Application.dll
+C:\Users\t_gabriel.barros\encurtador\src\LinkShortener.Infrastructure\bin\Debug\net10.0\LinkShortener.Application.pdb
+C:\Users\t_gabriel.barros\encurtador\src\LinkShortener.Infrastructure\obj\Debug\net10.0\LinkShortener.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\t_gabriel.barros\encurtador\src\LinkShortener.Infrastructure\obj\Debug\net10.0\LinkShortener.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\t_gabriel.barros\encurtador\src\LinkShortener.Infrastructure\obj\Debug\net10.0\LinkShortener.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\t_gabriel.barros\encurtador\src\LinkShortener.Infrastructure\obj\Debug\net10.0\LinkShortener.Infrastructure.AssemblyInfo.cs
+C:\Users\t_gabriel.barros\encurtador\src\LinkShortener.Infrastructure\obj\Debug\net10.0\LinkShortener.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\t_gabriel.barros\encurtador\src\LinkShortener.Infrastructure\obj\Debug\net10.0\LinkShor.E01471BB.Up2Date
+C:\Users\t_gabriel.barros\encurtador\src\LinkShortener.Infrastructure\obj\Debug\net10.0\LinkShortener.Infrastructure.dll
+C:\Users\t_gabriel.barros\encurtador\src\LinkShortener.Infrastructure\obj\Debug\net10.0\refint\LinkShortener.Infrastructure.dll
+C:\Users\t_gabriel.barros\encurtador\src\LinkShortener.Infrastructure\obj\Debug\net10.0\LinkShortener.Infrastructure.pdb
+C:\Users\t_gabriel.barros\encurtador\src\LinkShortener.Infrastructure\obj\Debug\net10.0\ref\LinkShortener.Infrastructure.dll

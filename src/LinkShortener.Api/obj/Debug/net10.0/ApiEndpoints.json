@@ -1,0 +1,68 @@
+[
+  {
+    "ContainingType": "LinkShortener.Api.Endpoints.LinksEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapLinksEndpoints\u003Eb__0_1",
+    "RelativePath": "{code}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "code",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "LinkShortener.Api.Endpoints.LinksEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapLinksEndpoints\u003Eb__0_0",
+    "RelativePath": "api/links",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "LinkShortener.Api.Contracts.Links.CreateLinkRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "LinkShortener.Api.Endpoints.LinksEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapLinksEndpoints\u003Eb__0_2",
+    "RelativePath": "api/links/{code}/stats",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "code",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  }
+]
